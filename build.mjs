@@ -15,7 +15,7 @@ const page=get('src/index.html').replace('@@CSS@@',()=>['style','controls','pale
  return '<script>'+js.replaceAll('</script>','<\\/script>')+'</script>';
 }).join('\n'));
 const pub=JSON.parse(get('src/newdata.js').split('window.supplement=')[1].split(';\n')[0]);
-const code=get('daily.mjs')+'\n'+get('worker.mjs').replace('@@TERMS@@',()=>JSON.stringify(get('LICENSE'))).replace('@@BRAND@@',()=>JSON.stringify(brand)).replace('@@SGE@@',()=>get('src/sge.json')).replace('@@GUIDE@@',()=>JSON.stringify(get('SYNC.md'))).replace('@@RELEASES@@',()=>JSON.stringify(pub.map(i=>i.url))).replace('@@HTML@@',()=>JSON.stringify(page)).replace('@@SEED@@',()=>JSON.stringify(data));
+const code=get('feed.mjs')+'\n'+get('daily.mjs')+'\n'+get('worker.mjs').replace('@@TERMS@@',()=>JSON.stringify(get('LICENSE'))).replace('@@BRAND@@',()=>JSON.stringify(brand)).replace('@@SGE@@',()=>get('src/sge.json')).replace('@@GUIDE@@',()=>JSON.stringify(get('SYNC.md'))).replace('@@RELEASES@@',()=>JSON.stringify(pub.map(i=>i.url))).replace('@@HTML@@',()=>JSON.stringify(page)).replace('@@SEED@@',()=>JSON.stringify(data));
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
 const binding=fs.existsSync('.openai/hosting.json')?JSON.parse(get('.openai/hosting.json')):{d1:'DB',r2:null};
 fs.writeFileSync('dist/.openai/hosting.json',JSON.stringify(binding));

@@ -1,31 +1,40 @@
 
 const raw=JSON.parse(document.getElementById('initial').textContent);
 const safeText=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
-const issues=raw.issues.map(x=>({published:x.published,channel:x.channel,title:safeText(x.title),note:safeText(x.note),intro:safeText(x.intro),ids:[]}));
-const editions=[];
+let issues,editions;
+function indexEditions(){
+issues=raw.issues.map(x=>({published:x.published,channel:x.channel,title:safeText(x.title),note:safeText(x.note),intro:safeText(x.intro),ids:[]}));
+editions=[];
 for(const [idx,x] of raw.issues.entries()){
  const issue=issues[idx];
  x.items.forEach((s,j)=>{
-  const r={key:x.channel+'-'+x.published+'#'+j,channel:x.channel,published:x.published,links:s.links.map(([l,u])=>[safeText(l),u]),more:s.more?.map(safeText),issue:idx};
+  const r={key:x.channel+'-'+x.published+'#'+(raw.publicFeed?JSON.stringify([s.brand,s.title]):j),channel:x.channel,published:x.published,links:s.links.map(([l,u])=>[safeText(l),u]),more:s.more?.map(safeText),issue:idx};
   for(const key of ['title','short','summary','category','body','judgment','brand','place'])r[key]=safeText(s[key]);
   r.category||='AI 前沿';r.short||=r.title;r.summary||=r.body.slice(0,110);
   issue.ids.push(editions.length);if(j+1<x.items.length)r.next=editions.length+1;editions.push(r);
  })
 }
+}
+indexEditions();
 const shelf={saved:[],read:[],type:0};
 // Guest flags stay local. Never replay guest or another account's pending writes after signing in.
 const storageScope='signal-'+location.pathname+'-'+(raw.demo?'demo':raw.remote?raw.viewerScope:'guest');
-const shelfKey=storageScope+'-desk-v2';
-let preferences={},localOnly=!raw.remote;
-try{preferences=JSON.parse(localStorage.getItem(shelfKey))||{}}catch{}
-if([0,1,2].includes(preferences.type))shelf.type=preferences.type;
-if(Array.isArray(preferences.order))shelf.order=preferences.order;
-const firstView=preferences.maxIssue||'';
-let screenKeys=[];
-const previousKeys=Array.isArray(preferences.eventKeys)?new Set(preferences.eventKeys):null;
+let shelfKey,firstView,previousKeys,flagMap,queue,screenKeys=[],localOnly=!raw.remote;
+const localShelves=new Map();
 const eventIdentity=(t,z)=>z.storyId!=null?editions[z.storyId].key:[t.brand,z.date,z.title].join('|');
-const flagMap=new Map(editions.map((r,i)=>[r.key,i]));
-const queue=new Map((preferences.pending||[]).map(f=>[f.flag+'|'+f.key,f]));
+function loadShelf(){
+shelfKey=(raw.publicFeed?'signal-'+location.pathname+'-public':storageScope)+'-desk-v2';
+let preferences={};
+try{preferences=JSON.parse(localStorage.getItem(shelfKey))||{}}catch{}
+if(localShelves.has(shelfKey))preferences=localShelves.get(shelfKey);
+shelf.type=[0,1,2].includes(preferences.type)?preferences.type:0;
+shelf.order=Array.isArray(preferences.order)?preferences.order:null;
+firstView=preferences.maxIssue||'';
+previousKeys=Array.isArray(preferences.eventKeys)?new Set(preferences.eventKeys):null;
+flagMap=new Map(editions.map((r,i)=>[r.key,i]));
+queue=new Map((raw.remote&&Array.isArray(preferences.pending)?preferences.pending:[]).map(f=>[f.flag+'|'+f.key,f]));
+hydrateFlags(raw.remote?raw.flags:Array.isArray(preferences.flags)?preferences.flags:[]);
+}
 function hydrateFlags(flags){
  const flagsById=new Map(flags.map(f=>[f.flag+'|'+f.story_id,f]));
  for(const [token,v] of queue){
@@ -35,10 +44,11 @@ function hydrateFlags(flags){
  for(const k of ['read','saved'])shelf[k]=all.filter(f=>f.flag===k&&flagMap.has(f.story_id)).map(f=>flagMap.get(f.story_id));
  shelf.follow=all.filter(f=>f.flag==='follow').map(f=>f.story_id);
 }
-hydrateFlags(raw.remote?raw.flags:preferences.flags||[]);
+loadShelf();
 function saveShelf(){
  const flags=['read','saved'].flatMap(flag=>shelf[flag].map(i=>({flag,story_id:editions[i].key}))).concat(shelf.follow.map(story_id=>({flag:'follow',story_id})));
- try{localStorage.setItem(shelfKey,JSON.stringify({type:shelf.type,order:shelf.order,flags,pending:[...queue.values()],eventKeys:screenKeys,maxIssue:issues[0].published}))}catch{}
+ const state={type:shelf.type,order:shelf.order,flags,pending:[...queue.values()],eventKeys:screenKeys,maxIssue:issues[0].published};
+ try{localStorage.setItem(shelfKey,JSON.stringify(state));localShelves.delete(shelfKey)}catch{localShelves.set(shelfKey,state)}
 }
 let timer,posting=Promise.resolve();
 function announce(txt){
@@ -69,16 +79,24 @@ function pulseHeader(){
  document.querySelectorAll('.issueAction').forEach(b=>b.hidden=!$('workspace').hidden||!editions[storyId]);
  const since=firstView&&issues.filter(s=>s.published>firstView).length;
  const msg=since?'新增 '+since+' 期':issues.length+' 期 · '+editions.length+' 条';
+ if(window.publicFeedUI)window.publicFeedUI.render();else{
  $('fresh').textContent=(raw.demo?'公开演示 · ':'简报至 ')+issues[0].published.replaceAll('-','.');
  $('miniFresh').textContent=(raw.demo?'演示 ':'简报至 ')+issues[0].published.slice(5).replace('-','/');
  if(updateReady)showUpdate();
+ }
  $('catch').title='查看未读报道'; $('catch').classList.toggle('recent',Boolean(since));$('catch').innerHTML='<strong>'+msg+'</strong> <span class="unread">'+editions.filter((s,i)=>!isRead(i)).length+' 条未读</span>';
 }
-const seenUrls=new Set(window.supplement.map(x=>x.url));
-for(const x of raw.releases||[])if(!seenUrls.has(x.url))window.supplement.push(x);
+const staticSupplement=window.supplement.slice();
+let eventDay;
+function indexTopics(){
+const unique=new Map(staticSupplement.map(x=>[x.url,x]));
+for(const x of raw.releases||[])unique.set(x.url,x);
+window.supplement=[...unique.values()];
 buildTopics(editions);
 screenKeys=topicData.flatMap(t=>t.steps.map(z=>eventIdentity(t,z)));
-const eventDay=topicData[0].steps.findIndex(e=>e.date==='2025-01-27'&&e.kind==='市场');
+eventDay=topicData[0].steps.findIndex(e=>e.date==='2025-01-27'&&e.kind==='市场');
+}
+indexTopics();
 function contextLink(i,inReader=false){
  const r=editions[i],which=r.channel==='gold'?'market':topicFor(r)?.id??null;
  if(which===null)return '';
@@ -176,7 +194,7 @@ async function checkNewIssues(){
 }
 if(raw.remote)setInterval(checkNewIssues,300000);
 
-if(!raw.demo){
+if(!raw.demo&&!raw.pages){
  const userAction=document.getElementById('userAccess');
  userAction.textContent=raw.remote?'退出':'登录';
  userAction.href=(raw.remote?'/signout-with-chatgpt':'/signin-with-chatgpt')+'?return_to=%2F';

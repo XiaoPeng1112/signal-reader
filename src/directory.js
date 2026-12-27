@@ -1,4 +1,4 @@
-(()=>{
+function buildDirectory(){
  // A topic can describe a company, a model family, a tool, or a publication.
  const names=['厂商','模型系列','应用工具','开源项目','研究评测','政策机构','其他'];
  const categories=[
@@ -22,4 +22,5 @@
    (mode==='latest'?latest(a,b):mode==='all'?total(a,b):heat(b)-heat(a))||latest(a,b)||total(a,b)||name(a,b));
  window.topicDirectory={names,kind,heat,until,sorted};
  window.openBench=()=>channel(8);
-})();
+}
+buildDirectory();

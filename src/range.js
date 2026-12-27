@@ -4,7 +4,7 @@ function issueRange(){
  const diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
  const mini=d=>d.slice(5).replace('-','/');
  const rangeName=(a,b)=>a===b?a.replaceAll('-','/'):a.slice(0,4)===b.slice(0,4)?mini(a)+' – '+mini(b):a.replaceAll('-','/')+' – '+b.replaceAll('-','/');
- const latest=issues[0].published.slice(0,10),first=issues.at(-1).published.slice(0,10);
+ let latest=issues[0].published.slice(0,10),first=issues.at(-1).published.slice(0,10);
  const dock=document.querySelector('.timeline'),chart=$('track');
  const calendar=$('dateWindow'),grid=$('calendarDays'),hint=$('rangeHint');
  let mode=0,start=first,end=latest,month=latest.slice(0,7),a=latest,b=latest,waiting=false;
@@ -155,5 +155,12 @@ function issueRange(){
   btn.onclick=()=>preset(span)
  });
  const ro=new ResizeObserver(()=>{if(chart.clientWidth>0)draw()});ro.observe(chart);
- return {draw,preset,contains:inRange,bounds:()=>[start,end],label:()=>mode===0?'全部日期':mode>0?'近 '+mode+' 天':rangeName(start,end),active:()=>mode!==0,code:()=>mode===0?'ALL':mode>0?mode+'D':rangeName(start,end)}
+ function resetDates(){
+  cancelDrag();
+  latest=issues[0].published.slice(0,10);first=issues.at(-1).published.slice(0,10);
+  mode=0;start=first;end=a=b=latest;month=latest.slice(0,7);waiting=false;lastKey='';
+  for(const id of ['dateFrom','dateTo']){$(id).min=first;$(id).max=latest}
+  for(const btn of dock.querySelectorAll('[data-span]'))if(+btn.dataset.span)btn.title='截至 '+latest+' 的近 '+btn.dataset.span+' 天';
+ }
+ return {resetDates,draw,preset,contains:inRange,bounds:()=>[start,end],label:()=>mode===0?'全部日期':mode>0?'近 '+mode+' 天':rangeName(start,end),active:()=>mode!==0,code:()=>mode===0?'ALL':mode>0?mode+'D':rangeName(start,end)}
 }

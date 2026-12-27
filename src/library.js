@@ -1,6 +1,15 @@
 const channelNames={ai:'AI 早报',tech:'开发技术',evening:'AI 晚报',gold:'黄金市场'};
+function issueLabel(){return raw.publicFeed?'公开摘要':raw.demo?'演示原文':'任务原文'}
 function renderOriginal(pos){
  const x=raw.issues[pos], text=x.original;
+ // Remote text is never parsed as Markdown. Only the separate, validated HTTPS links become anchors.
+ if(raw.publicFeed){
+  const rows=x.items.map((s,i)=>{
+   const links=s.links.map(([name,url])=>`<a href="${safeText(url)}" target="_blank" rel="noreferrer noopener">${safeText(name)} ↗</a>`).join('　');
+   return `<h3>${i+1}. ${safeText(s.title)}</h3><small>${safeText([s.brand,s.category,s.place].filter(Boolean).join(' · '))}</small><p>${safeText(s.summary).replaceAll('\n','<br>')}</p>${links?'<p>'+links+'</p>':''}`;
+  }).join('');
+  return `<small>${x.published} · 北京时间　${channelNames[x.channel]} · 公开摘要</small><button class="bridge" data-action="all" data-i="${pos}">${icon('list')} 按条阅读与收藏</button><div class="original"><h2>${safeText(x.title)}</h2>${rows}</div><button class="top" data-action="start">回到开头 ↑</button>`;
+ }
  if(!text)return '';
  // Only known markdown constructs are rendered. No HTML from task messages is executed.
  function inline(raw){
@@ -49,14 +58,14 @@ function renderOriginal(pos){
 function originalButton(i){
  const pos=editions[i].issue;
  if(!raw.issues[pos].original)return '';
- return `<button class="bridge" data-action="original" data-i="${pos}">${icon('book-open')} ${editions[i].channel==='gold'?'本期市场原文摘录':'查看整期任务原文'}</button>`
+ return `<button class="bridge" data-action="original" data-i="${pos}">${icon('book-open')} ${editions[i].channel==='gold'?'本期市场原文摘录':'查看整期'+issueLabel()}</button>`
 }
 function readerArchive(form){
  const filters=[['','全部'],['ai','AI 早报'],['evening','AI 晚报'],['tech','开发'],['gold','黄金']];
  const results=issues.map((x,pos)=>({...x,pos})).filter(x=>(!form.channel||x.channel===form.channel)&&(!form.date||x.published.startsWith(form.date)));
  return `<h2>按期回看</h2><small>${issues.at(-1).published.slice(0,10)} 至 ${issues[0].published.slice(0,10)} · 已收录的推送。时间为北京核查、计划或完成时间</small>
- <details class="archiveNote"><summary>收录范围与日期说明</summary><p>演示简报根据公开资料编写，正文附发布方链接。简报日期和事件发布日期分别标注。日期空白表示尚无对应简报。</p></details><div class="channels">${filters.map(([k,n])=>`<button data-action="channel" data-key="${k}" aria-pressed="${form.channel===k}">${n} ${issues.filter(s=>!k||s.channel===k).length}</button>`).join('')}</div>
+ <details class="archiveNote"><summary>收录范围与日期说明</summary><p>${raw.publicFeed?'这里只收录已公开的简报摘要和来源链接。':'演示简报根据公开资料编写，正文附发布方链接。'}简报日期和事件发布日期分别标注。日期空白表示尚无对应简报。</p></details><div class="channels">${filters.map(([k,n])=>`<button data-action="channel" data-key="${k}" aria-pressed="${form.channel===k}">${n} ${issues.filter(s=>!k||s.channel===k).length}</button>`).join('')}</div>
  <div class="row calendar"><input type="date" value="${safeText(form.date)}" min="${issues.at(-1).published.slice(0,10)}" max="${issues[0].published.slice(0,10)}" aria-label="筛选简报日期"><button data-action="clear">全部日期</button></div>
  <small>共 ${results.length} 期　${results.reduce((n,x)=>n+x.ids.length,0)} 条站内报道</small>
- ${results.map(x=>`<button class="item" data-action="${raw.issues[x.pos].original?'original':'all'}" data-i="${x.pos}"><span class="mark">${icon(({ai:'sunrise',tech:'git-branch',evening:'moon',gold:'coins'})[x.channel])}</span><span class="grow"><span class="label">${x.published}　·　${x.ids.length} 条　·　${x.channel==='gold'?'市场摘录':'任务原文'}</span><b>${x.title}</b><span class="desc">${x.note}</span></span>${icon('chevron-right')}</button>`).join('')||'<p class="empty">这一天没有已收录的简报。可以切换频道或清除日期。</p>'}`
+ ${results.map(x=>`<button class="item" data-action="${raw.issues[x.pos].original?'original':'all'}" data-i="${x.pos}"><span class="mark">${icon(({ai:'sunrise',tech:'git-branch',evening:'moon',gold:'coins'})[x.channel])}</span><span class="grow"><span class="label">${x.published}　·　${x.ids.length} 条　·　${x.channel==='gold'?'市场摘录':issueLabel()}</span><b>${x.title}</b><span class="desc">${x.note}</span></span>${icon('chevron-right')}</button>`).join('')||'<p class="empty">这一天没有已收录的简报。可以切换频道或清除日期。</p>'}`
 }

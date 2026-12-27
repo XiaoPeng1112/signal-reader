@@ -130,6 +130,35 @@ try {
   assert.deepEqual((await briefs('reader-b')).flags, [{ story_id: story, flag: 'read' }]);
   await flag(B, 'read', false);
   assert.equal(count('flags'), 0);
+  const source=seed.find(i=>i.channel==='ai'&&i.items[0]?.links?.[0]);
+  const entry={channel:source.channel,published:source.published,items:[{
+    index:0,link:0,title:'公开来源测试标题',summary:'独立摘要不应带有个人阅读记录或整期内容，仅验证接口结构。'
+  }]};
+  const payload={issues:[entry],preview:true};
+  const digest=()=>request('/api/digests',{headers:service,payload});
+  await request('/api/digests',{headers:action,payload,denied:true});
+  await request('/api/check-issue',{headers:action,payload:entry,denied:true});
+  await request('/api/releases',{headers:A,payload:{},denied:true});
+  const clean=await digest();
+  assert.equal(count('public_digests'),0);
+  const unpublishable=async item=>{
+    const body=JSON.stringify({issues:[{...entry,items:[{...entry.items[0],...item}]}],preview:false});
+    const r=await worker.fetch(new Request(origin+'/api/digests',{method:'POST',headers:{...service,'content-type':'application/json'},body}),env);
+    assert.equal(r.status,422);
+    assert.equal(count('public_digests'),0);
+  };
+  await unpublishable({summary:'这条暂存记录里有无效的测试邮箱 test@example.org'});
+  await unpublishable({link:700});
+  await unpublishable({title:source.items[0].title});
+  payload.preview=false;
+  assert.equal((await digest()).inserted,1);
+  assert.equal((await digest()).inserted,0);
+  const feed=await request('/api/public-feed',{headers:A});
+  assert.deepEqual(feed.issues,clean.issues);
+  assert.deepEqual(Object.keys(feed).sort(),['issues','releases','schema','sge','updatedAt']);
+  assert.deepEqual(Object.keys(feed.issues[0].items[0]).sort(),['brand','category','links','place','summary','title']);
+  assert(!JSON.stringify(feed).includes(source.original));
+  console.log('PASS: separate summary feed, preview, validation and public field limits.');
   console.log('PASS: demo content, protected import, deduplication, origin and viewer isolation.');
 } finally {
   db.close();

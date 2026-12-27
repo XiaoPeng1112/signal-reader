@@ -43,7 +43,7 @@ function linkedCases(events){
  const rows=cases.map(([brand,re,title,stage,fact,watch])=>{
   const hits=events.filter(({t,z})=>t.brand===brand&&re.test(z.title)).reverse();
   if(hits.length<2)return '';
-  return `<section><span>${brand}　·　${stage}</span><h3>${title}</h3><p>${fact}</p><div>${hits.map(({t,z})=>`<button data-key="${t.id}" data-step="${z.idx}"><time>${z.date} · ${z.storyId==null?'独立资料':'简报原文'}</time>${z.title}</button>`).join('')}</div><small>待核实　${watch}</small></section>`
+  return `<section><span>${brand}　·　${stage}</span><h3>${title}</h3><p>${fact}</p><div>${hits.map(({t,z})=>`<button data-key="${t.id}" data-step="${z.idx}"><time>${z.date} · ${z.storyId==null?'独立资料':issueLabel()}</time>${z.title}</button>`).join('')}</div><small>待核实　${watch}</small></section>`
  });
  return '<div class="case-ledger">'+rows.join('')+'</div>'
 }
@@ -72,14 +72,14 @@ function externalView(el,mode='public'){
  const tracked=events.filter(({t,z})=>cases.some(([brand,re])=>t.brand===brand&&re.test(z.title)));
  const tabs=[['public','独立资料',independent],['recap','补看动态',recent],['chain','事件进展',tracked],['visit','访问后新增',byVisit],['calendar','事件日历',calendar],['watch','后续核查',watch],['follow','我的关注',events.filter(({t})=>following(t))]];
  const current=tabs.find(x=>x[0]===mode)||tabs[0],set=current[2];
- const summary=mode==='chain'?'从早期消息到后续公告，每一步均可打开对应的来源记录。以下状态仅反映所列资料的进度。':mode==='calendar'?'按简报原文记录预定日期。是否实施请核对后续公告。':mode==='public'?'厂商公告、研究资料、GitHub 发布记录和市场报道，按资料日期排列。与任务原文分开收录。':mode==='recap'?start+' 至 '+until+'，按报道及资料日期回看。'+shortlist.length+' 条来自你关注的专题。':mode==='visit'?previousKeys?'与本机上次打开页面时的记录相比，包含新增报道和补录的历史资料。':firstView?'按本机上次打开时的最新一期 '+firstView+' 筛选，比该时间晚的记录列在这里。':'这是本机首次访问，先从近 7 天补看。':mode==='watch'?'从标题中筛出计划、预览和内测。点进时间线核对后来是否开放。下列日期是报道日期。':'在专题页点「关注」，即可汇总相关进展。';
+ const summary=mode==='chain'?'从早期消息到后续公告，每一步均可打开对应的来源记录。以下状态仅反映所列资料的进度。':mode==='calendar'?'按简报记录预定日期。是否实施请核对后续公告。':mode==='public'?'厂商公告、研究资料、GitHub 发布记录和市场报道，按资料日期排列。与简报分开收录。':mode==='recap'?start+' 至 '+until+'，按报道及资料日期回看。'+shortlist.length+' 条来自你关注的专题。':mode==='visit'?previousKeys?'与本机上次打开页面时的记录相比，包含新增报道和补录的历史资料。':firstView?'按本机上次打开时的最新一期 '+firstView+' 筛选，比该时间晚的记录列在这里。':'这是本机首次访问，先从近 7 天补看。':mode==='watch'?'从标题中筛出计划、预览和内测。点进时间线核对后来是否开放。下列日期是报道日期。':'在专题页点「关注」，即可汇总相关进展。';
  const metric=(title,val)=>`<div><small>${title}</small><strong>${val}</strong></div>`;
  el.innerHTML=`<section class="sources"><div class="src-nav">${tabs.map(([k,label,a])=>`<button aria-pressed="${mode===k}" data-mode="${k}">${label} <small>${a.length}</small></button>`).join('')}</div>
   ${mode==='recap'?`<div class="recapDays" role="group" aria-label="补看日期范围">${[[7,'7 天'],[30,'30 天'],[90,'90 天'],[0,'全部'],[-1,'地图所选日期']].map(([days,text])=>`<button data-days="${days}" aria-pressed="${days===state.days}">${text}</button>`).join('')}</div>`:''}
   <p>${summary}</p>
   ${mode==='public'?'<div class="src-sync"><button data-fetch>检查开源更新</button><span role="status">从 GitHub 读取 Codex、Dify、Ollama、vLLM、LangGraph 最新正式版。</span></div>':''}
   <div class="src-count"></div>
-  <div class="src-tools"><input type="search" aria-label="检索资料" placeholder="查找厂商、版本或事件" value="${safeText(state.q)}"><select aria-label="选择关注方向"><option value="">全部方向</option>${lenses.map(([k])=>`<option ${state.facet===k?'selected':''}>${k}</option>`).join('')}</select><button data-archive>任务归档 ↗</button></div>
+  <div class="src-tools"><input type="search" aria-label="检索资料" placeholder="查找厂商、版本或事件" value="${safeText(state.q)}"><select aria-label="选择关注方向"><option value="">全部方向</option>${lenses.map(([k])=>`<option ${state.facet===k?'selected':''}>${k}</option>`).join('')}</select><button data-archive>简报归档 ↗</button></div>
   <div class="src-list"></div>
   <div class="src-info">资料按收录范围展示。简报时间与原始发布日可能不同，关联记录不代表因果。</div></section>`;
  const root=el.querySelector('.sources');

@@ -18,9 +18,9 @@ const expectedSeed = '4784620ea8d0b93b43d2f23b58fa60f55aed5bc6084167771fd370d8b9
 const scripts = [
   'icons', 'library', 'newdata', 'sources', 'network', 'pair', 'market-series',
   'gold', 'market-v2', 'topics', 'review', 'geo', 'map', 'nav', 'reader',
-  'range', 'directory', 'desk', 'appearance', 'picker', 'date-control'
+  'range', 'directory', 'desk', 'appearance', 'picker', 'date-control', 'public-feed'
 ];
-const styles = ['style', 'controls', 'palette', 'picker', 'date-control', 'topic-layout', 'design'];
+const styles = ['style', 'controls', 'palette', 'picker', 'date-control', 'topic-layout', 'design', 'public-feed'];
 const icons = [
   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'signal-512.png',
   'symbol.svg', 'symbol-ink.svg'
@@ -51,10 +51,10 @@ const sge = JSON.parse(text('sge.json')).map(({date, close, source, url}) => {
   assert(typeof source === 'string' && source.length < 160, 'Invalid SGE source label.');
   return {date, close, source, url: ref.href};
 });
-const initial = {demo: true, remote: false, stored: 0, issues, sge, flags: [], releases: []};
+const initial = {pages: true, demo: true, remote: false, stored: 0, issues, sge, flags: [], releases: []};
 const json = JSON.stringify(initial).replaceAll('<', '\\u003c');
 const manifest = {
-  name: 'SIGNAL · 公开演示', short_name: 'SIGNAL', lang: 'zh-CN',
+  name: 'SIGNAL · 公开简报', short_name: 'SIGNAL', lang: 'zh-CN',
   id: './', start_url: './', scope: './', display: 'standalone',
   theme_color: '#101518', background_color: '#080d10',
   icons: [
@@ -87,7 +87,7 @@ let html = text('index.html')
     assert(publicAssets.has(name), 'Unrecognized root-relative asset ' + name);
     return attr + '=' + quote + './' + name;
   });
-html = html.replace('<title>SIGNAL · AI 科技情报中心</title>', '<title>SIGNAL · 公开演示</title>').replaceAll('任务原文','演示原文');
+html = html.replace('<title>SIGNAL · AI 科技情报中心</title>', '<title>SIGNAL · 公开简报</title><meta name="referrer" content="no-referrer">').replaceAll('任务原文','演示原文');
 html = insert(html, '@@CSS@@', css);
 html = insert(html, '@@INITIAL@@', json);
 html = insert(html, '@@JS@@', js);

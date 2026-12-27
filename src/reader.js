@@ -15,12 +15,13 @@ function setupReader(){
  window.closeReader=()=>el('dialog').close();root.innerHTML='<style>@@RSTYLE@@</style><dialog aria-labelledby="head"><div class="bar"><button data-action="back" id="ret" title="返回列表">'+icon("chevron-left")+'</button><b id="head"></b><button data-action="text" title="切换字号" aria-label="切换字号">'+icon("type")+'</button><button data-action="close" aria-label="关闭">'+icon("x")+'</button></div><div class="scroll"></div></dialog>';
  window.enhanceDates?.(root);
  const el=s=>root.querySelector(s),dialog=el('dialog'),sc=el('.scroll')
- const form={channel:'',date:''}; const titles={original:'任务原文',search:"搜索所有简报",archive:"简报归档",unread:"未读内容",sources:"本期来源",saved:"我的收藏",digest:"本期速览",all:"全球 AI 前沿简报",story:"阅读正文"};
+ const form={channel:'',date:''}; const titles={search:"搜索所有简报",archive:"简报归档",unread:"未读内容",sources:"本期来源",saved:"我的收藏",digest:"本期速览",all:"全球 AI 前沿简报",story:"阅读正文"};
  const date=i=>editions[i].published.replaceAll("-",".");
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const refs=i=>`<div class="refs">${editions[i].links.map(([label,url])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${icon('link')}${label}</a>`).join('')}</div>`;
  const controls=i=>`<div class="row actions"><button data-action="save" data-i="${i}" aria-pressed="${isSaved(i)}">${icon(isSaved(i)?'bookmark-check':'bookmark')}${isSaved(i)?'已收藏':'收藏'}</button><button data-action="read" data-i="${i}" aria-pressed="${isRead(i)}">${icon('check-check')}${isRead(i)?'标为未读':'标为已读'}</button></div>`;
- const item=(i,desc=false)=>`<button class="item" data-action="story" data-i="${i}"><span class="mark">${brandMark(i)}</span><span class="grow"><span class="label">${editions[i].category}　·　${date(i)}${isRead(i)?'　已读':''}${isSaved(i)?'　已收藏':''}</span><b>${editions[i].title}</b>${desc?`<span class="desc">${editions[i].summary}</span>`:''}</span>${icon('chevron-right')}</button>`
+ const marks=new Map([['Sakana AI',0],['Kimi',1],['vLLM',2],['蚂蚁 Ling',5],['可灵',6],['DeepSeek',7],['阿里云',8],['Gemini',10]]);
+ const item=(i,desc=false)=>`<button class="item" data-action="story" data-i="${i}"><span class="mark">${brandMark(marks.get(editions[i].brand)??(editions[i].channel==='gold'?9:-1))}</span><span class="grow"><span class="label">${editions[i].category}　·　${date(i)}${isRead(i)?'　已读':''}${isSaved(i)?'　已收藏':''}</span><b>${editions[i].title}</b>${desc?`<span class="desc">${editions[i].summary}</span>`:''}</span>${icon('chevron-right')}</button>`
  const story=(i,group=false)=>{
    const s=editions[i];
    return `<article id="story${i}"><div class="row kicker">${s.category}　/　${date(i)}</div><h2>${s.title}</h2>${contextLink(i,true)}${originalButton(i)}<p>${s.body}</p>${(s.more||[]).map(v=>`<p>${v}</p>`).join('')}${!s.judgment?'':`<aside><b>简报判断</b>${s.judgment}</aside>`}${refs(i)}${controls(i)}${group&&issues[s.issue].ids.length>1?'<button class="top" data-action="top">回到本期目录 ↑</button>':''}</article>`
@@ -28,12 +29,12 @@ function setupReader(){
  let issuePos=0;let screen='',id=-1,stack=[],query='';
  function searchResults(){
   const term=normalTerm(query);
-  const originals=term?raw.issues.map((x,pos)=>normalTerm(x.original).includes(term)?`<button class="item" data-action="original" data-i="${pos}"><span class="grow"><span class="label">${x.published} · ${x.channel==='gold'?'市场摘录':'任务原文'}</span><b>${issues[pos].title}</b></span></button>`:'').join(''):'';
+  const originals=term?raw.issues.map((x,pos)=>normalTerm(x.original).includes(term)?`<button class="item" data-action="original" data-i="${pos}"><span class="grow"><span class="label">${x.published} · ${x.channel==='gold'?'市场摘录':issueLabel()}</span><b>${issues[pos].title}</b></span></button>`:'').join(''):'';
   const match=sorted.map(i=>[editions[i],i]).filter(([s,i])=>normalTerm([issues[s.issue].title,s.title,s.body,s.judgment,s.brand,s.category,s.summary,date(i),s.published,s.more?.join(" ")].join(" ")).includes(term));
   el('.result').innerHTML=(topicMatches(query)+match.slice(0,term?500:15).map(([,i])=>item(i)).join('')+originals)||'<p class="empty">没有找到匹配的内容。</p>';
  }
  function render(at=0){
-  el('#head').textContent=titles[screen]||titles.archive
+  el('#head').textContent=screen==='original'?issueLabel():raw.publicFeed&&screen==='story'?'公开摘要':titles[screen]||titles.archive
   el('#ret').hidden=!stack.length
   let html='';const issue=issues[issuePos],ids=issue.ids;
   const toc=ids.length>1?`<details class="chapters"><summary>本期目录　·　${ids.length} 条</summary>${ids.map((i,k)=>`<button data-action="jump" data-i="${i}"><small>${String(k+1).padStart(2,'0')}</small>${editions[i].title}</button>`).join('')}</details>`:'';
@@ -61,7 +62,7 @@ function setupReader(){
   if(add&&(screen!=='story'||mode!=='story'))stack.push([screen,id,sc.scrollTop,oldIssue,el('details')?.open]);
   if(!add){stack=[];query=''}
   screen=mode;id=n;
-  if(!dialog.open){dialog.showModal();document.documentElement.style.overflow='hidden'}
+  if(!dialog.open){sc.style.fontSize=[17,19,21][shelf.type]+'px';dialog.showModal();document.documentElement.style.overflow='hidden'}
   render();
  }
  window.readerGo=go

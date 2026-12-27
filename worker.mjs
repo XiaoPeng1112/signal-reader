@@ -134,13 +134,14 @@ export default {
       const content=encoded?Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)):JSON.stringify(manifest);
       return new Response(request.method==='HEAD'?null:content,{headers:{...heads,'Content-Type':mime,'Cache-Control':'private, no-cache, must-revalidate'}});
     }
+    if(p==='/api/public-feed')return await readPublic(env.DB);
     if(p==='/api/sync-guide')return editor(request,env)?json({guide}):json({error:'service_required'},403);
     if(p==='/api/status'){
       const rows=await env.DB.prepare('SELECT channel,published,received, json_extract(payload,\'$.revision\') AS revision, json_array_length(payload, "$.items") AS n FROM issues ORDER BY published DESC'.replace('"$.items"',"'$.items'")).all();
       const releases=(await env.DB.prepare('SELECT count(*) AS n FROM public_sources').first()).n;
       const stored=(await env.DB.prepare('SELECT max(date) AS latest FROM sge').first()).latest;
       const sgeLatest=[stored,initialSGE.at(-1)?.date].filter(Boolean).sort().at(-1)??null;
-      return json({release:'signal-7',records:rows.results,releases,sgeLatest,visitor:!!v});
+      return json({release:'signal-8',records:rows.results,releases,sgeLatest,visitor:!!v});
     }
     if(p==='/api/briefs')return json(await index(env.DB,v));
     if(p!=='/'&&p!=='/index.html')return new Response('',{status:404,headers:heads});
@@ -159,6 +160,12 @@ export default {
    const raw=await request.text();
    if(raw.length>520000)return json({error:'size'},413);
    let d;try{d=JSON.parse(raw)}catch{return json({error:'invalid_json'},400)}
+   if(p==='/api/digests')return await appendDigests(env.DB,d);
+   if(p==='/api/check-issue'){
+    if(d?.kind==='guide')return json({guide,release:'signal-8'});
+    const entry=await lookupIssue(env.DB,d?.channel,d?.published);
+    return entry?json({issue:entry}):json({error:'not_found'},404);
+   }
    const origin=request.headers.get('origin');
    if(p==='/api/releases'){
     return await loadReleases(env.DB,d)

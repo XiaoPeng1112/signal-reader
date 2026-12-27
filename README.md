@@ -62,7 +62,7 @@
 
 ## 本地运行
 
-使用 Node.js 22.13+，无需安装 npm 依赖。运行以下命令后访问 [本地演示](http://127.0.0.1:8080/)。
+以下命令使用 Node.js 22.13+ 和 Python 3，无需安装 npm 依赖。运行以下命令后访问 [本地演示](http://127.0.0.1:8080/)。
 
 ```sh
 node scripts/check-data.mjs
@@ -70,7 +70,7 @@ node public-build.mjs
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-发布 GitHub Pages 时使用 `main` 分支的 `/docs` 目录。静态构建会校验演示数据摘要，防止误把私人简报打包到公开页面。
+本仓库从 `gh-pages` 分支的根目录发布，内容与 `main` 分支下的 `docs/` 一致。更新演示时，重新构建并检查 `docs/`，只将该目录内的文件同步到发布分支，保留既有提交历史。静态构建会校验演示数据摘要，防止误把私人简报打包到公开页面。
 
 ## 服务端构建与测试
 

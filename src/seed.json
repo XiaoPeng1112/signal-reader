@@ -1,0 +1,276 @@
+[
+  {
+    "published": "2025-12-12 09:00",
+    "channel": "ai",
+    "title": "演示 · AI 早报｜十二月模型更新，先看开放方式",
+    "intro": "同一轮发布里，OpenAI 分批开放了新模型，Mistral 公开了权重，DeepSeek 则为两个版本设置了不同的调用入口。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "GPT-5.2 发布，ChatGPT 与 API 分别开放",
+        "short": "GPT-5.2",
+        "category": "模型发布",
+        "brand": "OpenAI",
+        "summary": "ChatGPT 从付费方案开始分批上线，开发者也能从 API 调用新版本。",
+        "body": "12 月 11 日，OpenAI 发布 GPT-5.2。ChatGPT 开始向付费用户推送 Instant、Thinking 和 Pro 三个版本，开发者可通过 API 使用。公告把电子表格、演示文稿和多步工具调用列为重点应用。",
+        "judgment": "可以拿同一份表格给三个版本处理，比较公式是否正确、引用是否可追溯，以及完成任务前需要人工返工几次。",
+        "links": [
+          [
+            "OpenAI · GPT-5.2 发布说明",
+            "https://openai.com/index/introducing-gpt-5-2/"
+          ]
+        ],
+        "place": "旧金山"
+      },
+      {
+        "title": "Mistral 3 同时推出三款小模型与 Large 3",
+        "short": "Mistral 3",
+        "category": "开放模型",
+        "brand": "Mistral AI",
+        "summary": "小模型采用稠密架构，Large 3 采用混合专家架构。",
+        "body": "12 月 2 日，Mistral AI 公布了 30 亿、80 亿和 140 亿参数的三款稠密模型。同期公布的 Large 3 共有 6750 亿参数，每次计算激活约 410 亿参数。这批模型均采用 Apache 2.0 许可。",
+        "judgment": "评估本地部署时要同时看总参数和激活参数。前者影响权重的存放空间，后者有助于理解每次推理的计算量。",
+        "links": [
+          [
+            "Mistral AI · Mistral 3",
+            "https://mistral.ai/news/mistral-3"
+          ]
+        ],
+        "place": "巴黎"
+      },
+      {
+        "title": "DeepSeek V3.2 上线，Speciale 发布时仅提供 API",
+        "short": "DeepSeek V3.2",
+        "category": "模型服务",
+        "brand": "DeepSeek",
+        "summary": "标准版覆盖网页、应用和 API，两个版本的可用范围不同。",
+        "body": "12 月 1 日，DeepSeek 宣布 V3.2 接替 V3.2-Exp，并在网页、应用和 API 上线。同日发布的 V3.2-Speciale 当时仅提供 API 访问。",
+        "judgment": "复现当时的评测时，先记录所用的确切模型名和调用入口。网页端同一天的回答未必来自 Speciale。",
+        "links": [
+          [
+            "DeepSeek · V3.2 公告",
+            "https://api-docs.deepseek.com/news/news251201/"
+          ]
+        ],
+        "place": "杭州"
+      }
+    ],
+    "original": "# 演示 · AI 早报｜十二月模型更新，先看开放方式\n\n2025-12-12 09:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\n同一轮发布里，OpenAI 分批开放了新模型，Mistral 公开了权重，DeepSeek 则为两个版本设置了不同的调用入口。\n\n## 1. GPT-5.2 发布，ChatGPT 与 API 分别开放\n\n12 月 11 日，OpenAI 发布 GPT-5.2。ChatGPT 开始向付费用户推送 Instant、Thinking 和 Pro 三个版本，开发者可通过 API 使用。公告把电子表格、演示文稿和多步工具调用列为重点应用。\n\n**简报判断**　可以拿同一份表格给三个版本处理，比较公式是否正确、引用是否可追溯，以及完成任务前需要人工返工几次。\n\n资料来源　[OpenAI · GPT-5.2 发布说明](https://openai.com/index/introducing-gpt-5-2/)\n\n## 2. Mistral 3 同时推出三款小模型与 Large 3\n\n12 月 2 日，Mistral AI 公布了 30 亿、80 亿和 140 亿参数的三款稠密模型。同期公布的 Large 3 共有 6750 亿参数，每次计算激活约 410 亿参数。这批模型均采用 Apache 2.0 许可。\n\n**简报判断**　评估本地部署时要同时看总参数和激活参数。前者影响权重的存放空间，后者有助于理解每次推理的计算量。\n\n资料来源　[Mistral AI · Mistral 3](https://mistral.ai/news/mistral-3)\n\n## 3. DeepSeek V3.2 上线，Speciale 发布时仅提供 API\n\n12 月 1 日，DeepSeek 宣布 V3.2 接替 V3.2-Exp，并在网页、应用和 API 上线。同日发布的 V3.2-Speciale 当时仅提供 API 访问。\n\n**简报判断**　复现当时的评测时，先记录所用的确切模型名和调用入口。网页端同一天的回答未必来自 Speciale。\n\n资料来源　[DeepSeek · V3.2 公告](https://api-docs.deepseek.com/news/news251201/)",
+    "revision": 1
+  },
+  {
+    "published": "2025-11-25 19:00",
+    "channel": "evening",
+    "title": "演示 · AI 晚报｜从聊天窗口到开发平台",
+    "intro": "这半个月的两份公告，分别说明了开发者如何调用新模型，以及普通用户可以在哪里看到它。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "Claude Opus 4.5 进入应用、API 和云平台",
+        "short": "Claude Opus 4.5",
+        "category": "开发接口",
+        "brand": "Anthropic",
+        "summary": "开发者可指定带日期的模型标识调用这一版本。",
+        "body": "11 月 24 日，Anthropic 发布 Claude Opus 4.5。公告列出 Claude 应用、API 和三家主要云平台，并给出 API 模型标识 claude-opus-4-5-20251101。",
+        "judgment": "模型标识中的日期早于公告日期。整理产品时间线时，宜分别记录版本标识和对外发布日。",
+        "links": [
+          [
+            "Anthropic · Claude Opus 4.5",
+            "https://www.anthropic.com/news/claude-opus-4-5"
+          ]
+        ],
+        "place": "旧金山"
+      },
+      {
+        "title": "Gemini 3 首日接入 Google 搜索的 AI 模式",
+        "short": "Gemini 3",
+        "category": "产品发布",
+        "brand": "Gemini",
+        "summary": "搜索、Gemini 应用和开发平台同步引入新一代模型。",
+        "body": "11 月 18 日，Google 发布 Gemini 3，首日即在搜索的 AI 模式中引入新模型。公告还列出 Gemini 应用、AI Studio、Vertex AI 与开发平台 Google Antigravity。",
+        "judgment": "同一道检索题在搜索页和 API 里可能得到不同结果。比较前先确认检索工具是否开启，并保留引用来源。",
+        "links": [
+          [
+            "Google · Gemini 3 发布公告",
+            "https://blog.google/products/gemini/gemini-3/"
+          ]
+        ],
+        "place": "硅谷"
+      }
+    ],
+    "original": "# 演示 · AI 晚报｜从聊天窗口到开发平台\n\n2025-11-25 19:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\n这半个月的两份公告，分别说明了开发者如何调用新模型，以及普通用户可以在哪里看到它。\n\n## 1. Claude Opus 4.5 进入应用、API 和云平台\n\n11 月 24 日，Anthropic 发布 Claude Opus 4.5。公告列出 Claude 应用、API 和三家主要云平台，并给出 API 模型标识 claude-opus-4-5-20251101。\n\n**简报判断**　模型标识中的日期早于公告日期。整理产品时间线时，宜分别记录版本标识和对外发布日。\n\n资料来源　[Anthropic · Claude Opus 4.5](https://www.anthropic.com/news/claude-opus-4-5)\n\n## 2. Gemini 3 首日接入 Google 搜索的 AI 模式\n\n11 月 18 日，Google 发布 Gemini 3，首日即在搜索的 AI 模式中引入新模型。公告还列出 Gemini 应用、AI Studio、Vertex AI 与开发平台 Google Antigravity。\n\n**简报判断**　同一道检索题在搜索页和 API 里可能得到不同结果。比较前先确认检索工具是否开启，并保留引用来源。\n\n资料来源　[Google · Gemini 3 发布公告](https://blog.google/products/gemini/gemini-3/)",
+    "revision": 1
+  },
+  {
+    "published": "2025-10-07 10:00",
+    "channel": "tech",
+    "title": "演示 · 开发技术简报｜把编程助手接入团队工作流",
+    "intro": "一个入口放在团队群聊里，一个入口放在应用代码中。两套开发工具都需要给任务设置明确的结束条件。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "Codex 正式开放，支持从 Slack 分配任务",
+        "short": "Codex SDK",
+        "category": "开发工具",
+        "brand": "Codex",
+        "summary": "团队可以在频道中提出问题，也可以通过 SDK 接入自己的系统。",
+        "body": "10 月 6 日，OpenAI 宣布 Codex 正式可用。新版支持在 Slack 频道和讨论串中分派任务。Codex SDK 让开发者把命令行背后的智能体嵌入工具和应用，管理员也有了环境控制与使用分析面板。",
+        "judgment": "可以先选一次测试失败作为试点。让助手返回修改内容和测试日志，保留人工合并步骤，便于区分定位故障与修复故障。",
+        "links": [
+          [
+            "OpenAI · Codex 正式开放",
+            "https://openai.com/index/codex-now-generally-available/"
+          ]
+        ],
+        "place": "旧金山"
+      },
+      {
+        "title": "Claude Agent SDK 把执行与验证纳入同一轮任务",
+        "short": "Claude Agent SDK",
+        "category": "工程实践",
+        "brand": "Anthropic",
+        "summary": "Anthropic 用收集上下文、执行操作、核验结果来解释智能体的运行过程。",
+        "body": "9 月 29 日，Anthropic 介绍了基于 Claude Code 的 Claude Agent SDK。示例展示了智能体如何读写文件、执行命令，再根据运行结果继续处理任务。",
+        "judgment": "真正节省时间的环节可能是自动验证。给一个已有测试的缺陷安排修复，比让助手独立判断任务完成更容易复核。",
+        "links": [
+          [
+            "Anthropic · Claude Agent SDK 实践",
+            "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk"
+          ]
+        ],
+        "place": "旧金山"
+      }
+    ],
+    "original": "# 演示 · 开发技术简报｜把编程助手接入团队工作流\n\n2025-10-07 10:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\n一个入口放在团队群聊里，一个入口放在应用代码中。两套开发工具都需要给任务设置明确的结束条件。\n\n## 1. Codex 正式开放，支持从 Slack 分配任务\n\n10 月 6 日，OpenAI 宣布 Codex 正式可用。新版支持在 Slack 频道和讨论串中分派任务。Codex SDK 让开发者把命令行背后的智能体嵌入工具和应用，管理员也有了环境控制与使用分析面板。\n\n**简报判断**　可以先选一次测试失败作为试点。让助手返回修改内容和测试日志，保留人工合并步骤，便于区分定位故障与修复故障。\n\n资料来源　[OpenAI · Codex 正式开放](https://openai.com/index/codex-now-generally-available/)\n\n## 2. Claude Agent SDK 把执行与验证纳入同一轮任务\n\n9 月 29 日，Anthropic 介绍了基于 Claude Code 的 Claude Agent SDK。示例展示了智能体如何读写文件、执行命令，再根据运行结果继续处理任务。\n\n**简报判断**　真正节省时间的环节可能是自动验证。给一个已有测试的缺陷安排修复，比让助手独立判断任务完成更容易复核。\n\n资料来源　[Anthropic · Claude Agent SDK 实践](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk)",
+    "revision": 1
+  },
+  {
+    "published": "2025-06-26 10:00",
+    "channel": "tech",
+    "title": "演示 · 开发技术简报｜命令行与代码仓库，各自解决哪一步",
+    "intro": "从终端发出任务，模型怎样取得上下文，又靠什么判断修改是否有效？两份发布记录给出了不同切面。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "Google 开源 Gemini CLI，支持从终端使用 MCP 工具",
+        "short": "Gemini CLI",
+        "category": "开发工具",
+        "brand": "Gemini",
+        "summary": "终端工具可读取项目说明，并通过扩展接入其他服务。",
+        "body": "6 月 25 日，Google 发布 Gemini CLI，采用 Apache 2.0 许可。它把 Gemini 带进命令行，允许开发者使用 MCP 和扩展，并通过 GEMINI.md 为项目设置说明。",
+        "judgment": "团队可以先把构建命令、代码风格和测试入口写进项目说明，再看新人能否用同一套步骤复现任务。",
+        "links": [
+          [
+            "Google · Gemini CLI 发布公告",
+            "https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/"
+          ]
+        ],
+        "place": "硅谷"
+      },
+      {
+        "title": "Devstral 面向真实代码仓库的问题修复",
+        "short": "Devstral",
+        "category": "开放模型",
+        "brand": "Mistral AI",
+        "summary": "Mistral AI 与 All Hands AI 联合开发面向软件工程任务的模型。",
+        "body": "5 月 21 日，Mistral AI 发布 Devstral，采用 Apache 2.0 许可。模型围绕真实 GitHub 问题训练，可以通过 OpenHands 或 SWE-Agent 等框架与代码和测试用例交互。",
+        "judgment": "一次修复往往会跨越多个文件。比较模型时最好固定仓库版本、运行框架和测试命令，才能判断差异来自哪一步。",
+        "links": [
+          [
+            "Mistral AI · Devstral",
+            "https://mistral.ai/news/devstral"
+          ]
+        ],
+        "place": "巴黎"
+      }
+    ],
+    "original": "# 演示 · 开发技术简报｜命令行与代码仓库，各自解决哪一步\n\n2025-06-26 10:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\n从终端发出任务，模型怎样取得上下文，又靠什么判断修改是否有效？两份发布记录给出了不同切面。\n\n## 1. Google 开源 Gemini CLI，支持从终端使用 MCP 工具\n\n6 月 25 日，Google 发布 Gemini CLI，采用 Apache 2.0 许可。它把 Gemini 带进命令行，允许开发者使用 MCP 和扩展，并通过 GEMINI.md 为项目设置说明。\n\n**简报判断**　团队可以先把构建命令、代码风格和测试入口写进项目说明，再看新人能否用同一套步骤复现任务。\n\n资料来源　[Google · Gemini CLI 发布公告](https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/)\n\n## 2. Devstral 面向真实代码仓库的问题修复\n\n5 月 21 日，Mistral AI 发布 Devstral，采用 Apache 2.0 许可。模型围绕真实 GitHub 问题训练，可以通过 OpenHands 或 SWE-Agent 等框架与代码和测试用例交互。\n\n**简报判断**　一次修复往往会跨越多个文件。比较模型时最好固定仓库版本、运行框架和测试命令，才能判断差异来自哪一步。\n\n资料来源　[Mistral AI · Devstral](https://mistral.ai/news/devstral)",
+    "revision": 1
+  },
+  {
+    "published": "2025-02-06 09:00",
+    "channel": "ai",
+    "title": "演示 · AI 早报｜正式版、预览版和蒸馏版怎样区分",
+    "intro": "Google 给同一家族的三个版本标明了不同开放阶段，DeepSeek 则让开发者有机会对照原版与小模型。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "Gemini 2.0 Flash 正式开放，Flash-Lite 进入公开预览",
+        "short": "Gemini 2.0 Flash",
+        "category": "模型服务",
+        "brand": "Gemini",
+        "summary": "同一篇发布公告中还有处于实验阶段的 Pro 版本。",
+        "body": "2 月 5 日，Google 在 AI Studio 和 Vertex AI 正式开放 Gemini 2.0 Flash。同日，Flash-Lite 进入公开预览，2.0 Pro 则以实验版提供。",
+        "judgment": "准备上线的应用可以从正式版建立基准，再拿预览版做小范围测试。记录版本状态有助于后续解释接口变化。",
+        "links": [
+          [
+            "Google · Gemini 2.0 二月更新",
+            "https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/"
+          ]
+        ],
+        "place": "硅谷"
+      },
+      {
+        "title": "DeepSeek 发布 R1，同时开放六款蒸馏模型",
+        "short": "DeepSeek R1",
+        "category": "开放模型",
+        "brand": "DeepSeek",
+        "summary": "R1 通过网页和 API 上线，六款较小的模型也随之公开。",
+        "body": "1 月 20 日，DeepSeek 发布推理模型 R1，并开放由 R1 蒸馏得到的六款小模型。发布说明还列出了网页端的深度思考功能和 API 入口。",
+        "judgment": "小模型便于在不同硬件上测试。复核结果时应注明具体蒸馏版本，避免把它的表现归到完整 R1 模型上。",
+        "links": [
+          [
+            "DeepSeek · R1 发布说明",
+            "https://api-docs.deepseek.com/news/news250120"
+          ]
+        ],
+        "place": "杭州"
+      }
+    ],
+    "original": "# 演示 · AI 早报｜正式版、预览版和蒸馏版怎样区分\n\n2025-02-06 09:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\nGoogle 给同一家族的三个版本标明了不同开放阶段，DeepSeek 则让开发者有机会对照原版与小模型。\n\n## 1. Gemini 2.0 Flash 正式开放，Flash-Lite 进入公开预览\n\n2 月 5 日，Google 在 AI Studio 和 Vertex AI 正式开放 Gemini 2.0 Flash。同日，Flash-Lite 进入公开预览，2.0 Pro 则以实验版提供。\n\n**简报判断**　准备上线的应用可以从正式版建立基准，再拿预览版做小范围测试。记录版本状态有助于后续解释接口变化。\n\n资料来源　[Google · Gemini 2.0 二月更新](https://blog.google/technology/google-deepmind/gemini-model-updates-february-2025/)\n\n## 2. DeepSeek 发布 R1，同时开放六款蒸馏模型\n\n1 月 20 日，DeepSeek 发布推理模型 R1，并开放由 R1 蒸馏得到的六款小模型。发布说明还列出了网页端的深度思考功能和 API 入口。\n\n**简报判断**　小模型便于在不同硬件上测试。复核结果时应注明具体蒸馏版本，避免把它的表现归到完整 R1 模型上。\n\n资料来源　[DeepSeek · R1 发布说明](https://api-docs.deepseek.com/news/news250120)",
+    "revision": 1
+  },
+  {
+    "published": "2024-12-27 19:00",
+    "channel": "evening",
+    "title": "演示 · AI 晚报｜年末回看，模型规模与工具调用",
+    "intro": "一个团队公布了混合专家模型的参数构成，另一个团队展示了模型如何调用外部工具。",
+    "note": "公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。",
+    "items": [
+      {
+        "title": "DeepSeek 公布 V3 的混合专家参数构成",
+        "short": "DeepSeek V3",
+        "category": "模型架构",
+        "brand": "DeepSeek",
+        "summary": "模型共有 6710 亿参数，单次计算激活约 370 亿参数。",
+        "body": "12 月 26 日，DeepSeek 发布 V3，公开模型及论文。公告披露了混合专家架构的总参数和激活参数，并说明新版延续此前的 API 兼容性。",
+        "judgment": "接口兼容有助于减少迁移工作。切换前仍可以抽查同一组提示的输出结构，特别是应用依赖固定字段的场景。",
+        "links": [
+          [
+            "DeepSeek · V3 发布公告",
+            "https://api-docs.deepseek.com/news/news1226/"
+          ]
+        ],
+        "place": "杭州"
+      },
+      {
+        "title": "Gemini 2.0 Flash 以实验版开放给开发者",
+        "short": "Gemini 2.0 Flash",
+        "category": "工具调用",
+        "brand": "Gemini",
+        "summary": "首批能力包含多模态输入、文本输出和工具调用。",
+        "body": "12 月 11 日，Google 公布 Gemini 2.0 Flash 实验版。开发者可以通过 AI Studio 和 Vertex AI 调用模型。公告列出的工具包括 Google 搜索、代码执行和自定义函数。",
+        "judgment": "对会调用工具的模型，除最终答案外，还值得检查它选了哪项工具、传入什么参数，以及是否正确使用返回结果。",
+        "links": [
+          [
+            "Google · Gemini 2.0 发布说明",
+            "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/"
+          ]
+        ],
+        "place": "硅谷"
+      }
+    ],
+    "original": "# 演示 · AI 晚报｜年末回看，模型规模与工具调用\n\n2024-12-27 19:00 · 公开演示样刊。刊期与时间为示例，采用北京时间。事件日期见正文，地点按机构所在地区标注。\n\n一个团队公布了混合专家模型的参数构成，另一个团队展示了模型如何调用外部工具。\n\n## 1. DeepSeek 公布 V3 的混合专家参数构成\n\n12 月 26 日，DeepSeek 发布 V3，公开模型及论文。公告披露了混合专家架构的总参数和激活参数，并说明新版延续此前的 API 兼容性。\n\n**简报判断**　接口兼容有助于减少迁移工作。切换前仍可以抽查同一组提示的输出结构，特别是应用依赖固定字段的场景。\n\n资料来源　[DeepSeek · V3 发布公告](https://api-docs.deepseek.com/news/news1226/)\n\n## 2. Gemini 2.0 Flash 以实验版开放给开发者\n\n12 月 11 日，Google 公布 Gemini 2.0 Flash 实验版。开发者可以通过 AI Studio 和 Vertex AI 调用模型。公告列出的工具包括 Google 搜索、代码执行和自定义函数。\n\n**简报判断**　对会调用工具的模型，除最终答案外，还值得检查它选了哪项工具、传入什么参数，以及是否正确使用返回结果。\n\n资料来源　[Google · Gemini 2.0 发布说明](https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/)",
+    "revision": 1
+  }
+]

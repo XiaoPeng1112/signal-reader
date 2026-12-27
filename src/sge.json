@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12-22",
+    "close": 778.27,
+    "source": "上海黄金交易所每日交易行情 · Au99.99 收盘价（元/克）",
+    "url": "https://www.sge.com.cn/sjzx/quotation_daily_new?end_date=2026-12-22&start_date=2026-12-22"
+  },
+  {
+    "date": "2026-12-23",
+    "close": 778.61,
+    "source": "上海黄金交易所每日交易行情 · Au99.99 收盘价（元/克）",
+    "url": "https://www.sge.com.cn/sjzx/quotation_daily_new?end_date=2026-12-23&start_date=2026-12-23"
+  },
+  {
+    "date": "2026-12-24",
+    "close": 785.59,
+    "source": "上海黄金交易所每日交易行情 · Au99.99 收盘价（元/克）",
+    "url": "https://www.sge.com.cn/sjzx/quotation_daily_new?end_date=2026-12-24&start_date=2026-12-24"
+  },
+  {
+    "date": "2026-12-25",
+    "close": 782.25,
+    "source": "上海黄金交易所每日交易行情 · Au99.99 收盘价（元/克）",
+    "url": "https://www.sge.com.cn/sjzx/quotation_daily_new?end_date=2026-12-25&start_date=2026-12-25"
+  }
+]

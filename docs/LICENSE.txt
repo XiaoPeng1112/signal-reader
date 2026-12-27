@@ -1,0 +1,28 @@
+SIGNAL 非商业使用声明
+
+© 2026 XiaoPeng1112。保留未明确授予的权利。
+
+本声明适用于本仓库中权利人有权授权的原创代码、文档、界面和视觉作品。
+允许个人为非商业学习、研究及本地体验查看、复制和修改上述代码。
+保留本声明及原有署名。公开可见不代表获得商业授权。
+
+未经权利人事先书面许可，不得将本项目或其衍生版本用于商业用途，包括
+销售、收费托管、付费产品集成、商业推广、商业客户交付或以其他方式营利。
+需要商用授权请先联系 GitHub 账号 XiaoPeng1112。
+
+「五相」标识专项声明
+
+SIGNAL「五相」图标、标志及其各种尺寸、颜色和格式的版本，仅可在本项目
+原有上下文内随非商业学习副本展示。未经事先书面许可，不得单独提取用于
+其他产品、应用图标、网站标识、商标、营销材料或素材包，不得将其变体
+用作商业标识，也不得暗示获得项目方认可或背书。
+
+第三方图标、商标、地图及外部资料的权利归各自权利人。所附第三方许可
+按其原条款适用。本声明不限制适用法律或 GitHub 服务条款已赋予的权利。
+使用者应自行核实数据和链接。项目按现状提供。
+
+SIGNAL — Non-commercial use only. No commercial use of the original
+code, design or artwork without prior written permission. The Wuxiang
+brand mark and its variants may only appear in the original context of
+a personal, non-commercial study copy. No separate branding rights are
+granted. Third-party materials remain subject to their own terms.

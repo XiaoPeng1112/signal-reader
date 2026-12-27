@@ -1,0 +1,40 @@
+
+/* Appearance, categorical channels and market semantics are independent. */
+:root{
+ --accent:#54f5aa;--map-land:#244348;--map-coast:#498782;--map-sea:#091116;--map-label:#091319e6;--map-text:#e7f8f6;--map-grid:#82b6c127;
+ --channel-ai:#52f1b5;--channel-tech:#83baff;--channel-gold:#ffc265;--channel-evening:#cbacff;
+ --positive:#64e6aa;--negative:#ff9388;--gold:#f3c270;--blue:#80c3fc;--indigo:#aca3ff;--cyan:#68deff;
+ --canvas:#080d10;--surface:#0c1317;--panel:#10191d;--tier:#152025;--control:#1a272d;--hover:#223239;
+ --border:#29383f;--stroke:#394c54;--rim:#4b626b;--muted:#90a6b0;--dim:#a3b7c0;--copy:#c8d6db;--ink:#ebf3f5;
+ --on-accent:#07151b;--scheme:dark;--elevated:0 16px 54px #0007;--shade:0 2px 4px #0002;
+}
+:root[data-accent=blue]{--accent:#64caff;--map-land:#1e3c56;--map-coast:#447da7;--map-sea:#08131f}
+:root[data-accent=violet]{--accent:#b99cff;--map-land:#393454;--map-coast:#766a9b;--map-sea:#10101e}
+:root[data-accent=amber]{--accent:#ffc165;--map-land:#433f35;--map-coast:#928264;--map-sea:#121314}
+:root[data-accent=rose]{--accent:#ff90ad;--map-land:#483744;--map-coast:#926479;--map-sea:#171018}
+:root[data-mode=light]{
+ --scheme:light;--canvas:#e9eef3;--surface:#f7f9fb;--panel:#fff;--tier:#f3f6f9;--control:#f6f8fa;--hover:#e7edf3;
+ --border:#d6dfe6;--stroke:#c4d0db;--rim:#a3b5c5;--muted:#5e7081;--dim:#506477;--copy:#31465b;--ink:#14283c;
+ --map-grid:#6d93ae29;--map-label:#ffffffef;--map-text:#20384c;--map-land:#b6d6cf;--map-coast:#6c998b;--map-sea:#edf6fa;
+ --channel-ai:#00795d;--channel-tech:#1b60b5;--channel-evening:#7444b4;--channel-gold:#905300;
+ --positive:#08764e;--negative:#bb322e;--gold:#975909;--cyan:#036f8e;--indigo:#6753b6;--blue:#1960a9;
+ --accent:#007658;--on-accent:#fff;--elevated:0 12px 42px #1937562c;--shade:0 1px 4px #1937560e;
+}
+:root[data-mode=light][data-accent=blue]{--accent:#085fb8;--map-land:#bdd7ed;--map-coast:#739bc2}
+:root[data-mode=light][data-accent=violet]{--accent:#7143bb;--map-land:#ccc7e9;--map-coast:#877cbb}
+:root[data-mode=light][data-accent=amber]{--accent:#9a5600;--map-land:#e2d5b8;--map-coast:#ab9366}
+:root[data-mode=light][data-accent=rose]{--accent:#b33564;--map-land:#e4c9d4;--map-coast:#ad7e99}
+:root{
+ color-scheme:var(--scheme);
+ --tint:color-mix(in srgb,var(--accent) 11%,var(--panel));
+ --tint-bold:color-mix(in srgb,var(--accent) 18%,var(--panel));
+ --tint-edge:color-mix(in srgb,var(--accent) 32%,var(--border));
+ --pulse:color-mix(in srgb,var(--accent) 64%,var(--surface));
+ --faint:color-mix(in srgb,var(--accent) 6%,var(--panel));
+ --hint:color-mix(in srgb,var(--accent) 72%,var(--copy));
+ --veil:color-mix(in srgb,var(--panel) 91%,transparent);
+ --thin:color-mix(in srgb,var(--border) 64%,transparent);
+ --key:color-mix(in srgb,var(--accent) 88%,var(--ink));
+ --label:var(--ink)
+}
+::selection{color:var(--ink);background:var(--tint-edge)}

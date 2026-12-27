@@ -1,0 +1,121 @@
+/* Date controls are scoped to the topic graph, market, and archive triggers.
+   The shared calendar lives in the top layer, outside each host layout. */
+:is(#sig,#marketV2,.msBoard) input:is(.msStart,.msStop,.mvdate,.msDate)[hidden],
+.msBoard .msStart + span[hidden] {display:none!important}
+:is(#marketV2 .mvtoolbar,#marketV2 .msBar,.msBoard .msBar) button.sg-date,
+button.sg-date {
+ display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:39px;min-width:0;max-width:100%;padding:7px 11px;border-radius:9px;
+ color:var(--ink);background:var(--control);border:1px solid var(--border);
+ font-size:14px;font-weight:550;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;
+ cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+}
+button.sg-date span {min-width:0;font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
+button.sg-date svg {flex:none;width:17px;height:17px;color:var(--accent)}
+button.sg-date svg:last-child {width:14px;height:14px;color:var(--dim);transition:transform .18s}
+button.sg-date[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+:is(#marketV2 .mvtoolbar,#marketV2 .msBar,.msBoard .msBar) button.sg-date:is(:hover,[aria-expanded=true]),
+button.sg-date:is(:hover,[aria-expanded=true]) {background:var(--tint);border-color:var(--accent);color:var(--accent)}
+dialog.sg-date-pop {
+ --sd-soft:color-mix(in srgb,var(--accent) 13%,var(--panel));
+ --sd-ring:color-mix(in srgb,var(--accent) 45%,var(--border));
+ --sd-cell:clamp(35px,5.15dvh,41px);
+ position:fixed;inset:auto;margin:0;padding:14px 16px 15px;
+ width:min(380px,calc(100vw - 20px));max-width:calc(100vw - 20px);
+ max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);
+ border-radius:19px;background:var(--panel);border:1px solid var(--border);
+ box-shadow:0 22px 72px #01091348,0 2px 8px #0109131a;
+ color:var(--ink);font:inherit;font-size:14px;line-height:1.4;
+ font-variant-numeric:tabular-nums;overflow:auto;overscroll-behavior:contain;
+}
+dialog.sg-date-pop[open] {display:block}
+dialog.sg-date-pop::backdrop {background:#03091446;backdrop-filter:blur(2px)}
+.sg-date-pop * {box-sizing:border-box}
+.sg-date-pop :is(.sd-head,.sd-head strong,.sd-nav,.sd-nav>div,.sd-base,.sd-pair) {display:flex;align-items:center}
+.sg-date-pop :is(.sd-head,.sd-nav,.sd-base) {justify-content:space-between}
+.sg-date-pop button {
+ appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;
+ padding:0 10px;margin:0;height:36px;border:1px solid transparent;border-radius:9px;
+ background:transparent;color:var(--ink);font:inherit;line-height:1.2;cursor:pointer;
+ touch-action:manipulation;transition:background-color .12s,color .12s,border-color .12s;
+}
+.sg-date-pop button:disabled {color:var(--muted);opacity:.44;cursor:default}
+.sg-date-pop svg {display:block;pointer-events:none;flex:none;width:17px;height:17px}
+.sg-date-pop .sd-head {margin-bottom:8px;gap:10px}
+.sg-date-pop .sd-head strong {gap:8px;font-weight:630;font-size:16px}
+.sg-date-pop .sd-head strong svg {width:19px;height:19px;color:var(--accent)}
+.sg-date-pop .sd-head button,.sg-date-pop .sd-nav>button {
+ padding:0;width:36px;flex:none;color:var(--dim);border:1px solid var(--border);background:var(--control)
+}
+.sg-date-pop .sd-head button {background:none;border-color:transparent}
+.sg-date-pop .sd-pair {gap:8px;margin:7px 0 10px}
+.sg-date-pop .sd-pair>svg {color:var(--dim)}
+.sg-date-pop .sd-pair button {
+ align-items:flex-start;flex-direction:column;gap:3px;flex:1 1 0;
+ padding:7px 12px;height:56px;background:var(--surface);border-color:var(--border);
+}
+.sg-date-pop .sd-pair b {font-weight:620;letter-spacing:.01em;font-size:15px}
+.sg-date-pop .sd-pair small {font-size:12px;color:var(--dim)}
+.sg-date-pop .sd-quick {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sg-date-pop .sd-quick button {
+ padding:0 2px;background:var(--control);border:1px solid var(--border);font-size:13px;color:var(--dim);height:32px;
+}
+.sg-date-pop :is(.sd-pair,.sd-quick) button[aria-pressed=true] {
+ background:var(--sd-soft);border-color:var(--sd-ring);color:var(--accent)
+}
+.sg-date-pop .sd-pair button[aria-pressed=true] small {color:var(--accent)}
+.sg-date-pop .sd-nav {margin:11px 0 5px}
+.sg-date-pop .sd-nav>div {justify-content:center;gap:2px;font-size:15px;font-weight:640}
+.sg-date-pop .sd-nav>div button {padding-inline:7px}
+.sg-date-pop .sd-nav>div svg {width:14px;height:14px;color:var(--dim)}
+.sg-date-pop .sd-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+.sg-date-pop .sd-grid small {text-align:center;font-size:12px;color:var(--dim);line-height:27px}
+.sg-date-pop .sd-grid button {
+ position:relative;padding:0;height:var(--sd-cell);text-align:center;
+ border-radius:9px;font-size:15px;font-weight:500;border-color:transparent;
+}
+.sg-date-pop .sd-grid .sd-out {color:var(--muted)}
+.sg-date-pop .sd-grid .sd-today::after {
+ content:"";width:4px;height:4px;border-radius:50%;position:absolute;bottom:3px;left:calc(50% - 2px);background:var(--accent);
+}
+.sg-date-pop .sd-grid .sd-between {background:var(--sd-soft);border-radius:0;color:var(--accent)}
+.sg-date-pop .sd-grid .sd-between:nth-child(7n+1) {border-radius:8px 0 0 8px}
+.sg-date-pop .sd-grid .sd-between:nth-child(7n) {border-radius:0 8px 8px 0}
+.sg-date-pop .sd-grid.sd-jump {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:10px}
+.sg-date-pop .sd-jump button {height:calc(var(--sd-cell)*1.5);background:var(--surface);border:1px solid var(--border)}
+.sg-date-pop .sd-jump button.sd-between {border-radius:9px}
+.sg-date-pop .sd-base {gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.sg-date-pop .sd-base button {height:39px;background:var(--control);border-color:var(--border);font-weight:550;font-size:14px}
+.sg-date-pop .sd-base button[data-do=clear] {padding-inline:4px;background:none;color:var(--dim);border-color:transparent}
+.sg-date-pop .sd-summary {font-size:13px;color:var(--dim)}
+.sg-date-pop [data-do=apply] {min-width:94px}
+@media (hover:hover) {
+ .sg-date-pop button:enabled:hover {background:var(--hover);border-color:var(--sd-ring);color:var(--accent);border-radius:9px}
+}
+.sg-date-pop .sd-grid button[aria-pressed=true],.sg-date-pop .sd-base button[data-do=apply]:enabled {
+ background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650;
+}
+.sg-date-pop .sd-grid button[aria-pressed=true]::after {background:currentColor}
+.sg-date-pop button:focus-visible,button.sg-date:focus-visible {outline:2px solid var(--accent);outline-offset:1px;z-index:1}
+@media(max-width:520px) {
+ dialog.sg-date-pop {padding:12px 13px max(14px,env(safe-area-inset-bottom));width:min(420px,calc(100vw - 20px));border-radius:21px}
+ .sg-date-pop .sd-quick button {height:36px}
+ .sg-date-pop .sd-base button {height:43px}
+ .sg-date-pop .sd-head button,.sg-date-pop .sd-nav>button {width:39px;height:39px}
+}
+@media(max-width:355px) {
+ dialog.sg-date-pop {padding-inline:10px}
+ .sg-date-pop .sd-pair button {padding-inline:7px}
+ .sg-date-pop .sd-pair b {font-size:14px}
+ .sg-date-pop .sd-base button {padding-inline:6px;font-size:13px}
+ .sg-date-pop [data-do=apply] {min-width:72px}
+}
+@media(max-height:615px) {
+ dialog.sg-date-pop {--sd-cell:32px;padding-block:8px}
+ .sg-date-pop .sd-base {margin-top:7px;padding-top:7px}
+ .sg-date-pop .sd-head {margin-bottom:4px}
+ .sg-date-pop .sd-nav {margin:6px 0 2px}
+ .sg-date-pop .sd-pair {margin:4px 0 7px}
+ .sg-date-pop .sd-pair button {height:46px}
+ .sg-date-pop .sd-quick button {height:31px}
+}

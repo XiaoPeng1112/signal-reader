@@ -7,6 +7,26 @@
 <p align="center">AI 科技简报 · 厂商与模型追踪 · 事件关系图 · 市场复盘</p>
 <p align="center"><a href="https://xiaopeng1112.github.io/signal-reader/">在线演示</a>　·　<a href="#本地运行">本地运行</a>　·　<a href="SYNC.md">后端与同步</a>　·　<a href="LICENSE">非商业使用声明</a></p>
 
+[![SIGNAL 电脑首页，左侧为交互地图、事件详情和市场观察，右侧为情报流](screenshots/overview.png)](https://xiaopeng1112.github.io/signal-reader/)
+
+## 产品预览
+
+### 手机端
+
+| 全球总览 | 全文阅读 | 外观与布局 |
+| :---: | :---: | :---: |
+| [![手机地图与情报流](screenshots/mobile.png)](screenshots/mobile.png) | [![阅读正文及来源](screenshots/reading.png)](screenshots/reading.png) | [![显示模式与主题色](screenshots/choices.png)](screenshots/choices.png) |
+
+### 电脑端
+
+| 专题时间线 | 事件关系图 |
+| :---: | :---: |
+| [![按版本追踪 DeepSeek](screenshots/timeline.png)](screenshots/timeline.png) | [![OpenAI 产品事件与资料关联](screenshots/network.png)](screenshots/network.png) |
+| **市场复盘** | **模型评测** |
+| [![回放 2025 年 1 月的市场事件](screenshots/market.png)](screenshots/market.png) | [![按报告查看模型评测](screenshots/bench.png)](screenshots/bench.png) |
+
+以上均为演示版的实际页面截图。点选图片可放大查看，首页大图可直接打开演示。
+
 > **未经事先书面授权，不得将项目原创内容用于商业用途。** SIGNAL「五相」图标及其变体单独保留品牌使用权。请勿用于其他产品的图标、商标、营销或付费分发。详见[标识专项声明](src/wuxiang/NOTICE.md)。
 
 ## 用 SIGNAL 看什么
